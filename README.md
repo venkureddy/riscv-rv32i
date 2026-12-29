@@ -57,5 +57,3 @@ Yosys reported 0 check problems. Memories are excluded. No timing analysis or FP
 ## Limitations
 No FENCE, EBREAK or CSR instructions; aligned accesses only; invalid funct fields are not flagged; no pipeline; not tested on an FPGA. Not every instruction is covered by the test program, and the official RISC-V tests have not been run.
 
-## Acknowledgement
-Initial code written with help from Claude (AI assistant).
