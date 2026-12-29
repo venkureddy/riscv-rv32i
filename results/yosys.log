@@ -1,0 +1,928 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/cpu_core.v rtl/control.v rtl/imm_gen.v rtl/regfile.v rtl/alu.v rtl/branch_unit.v; synth -top cpu_core -flatten; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/cpu_core.v
+Parsing Verilog input from `rtl/cpu_core.v' to AST representation.
+Generating RTLIL representation for module `\cpu_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/control.v
+Parsing Verilog input from `rtl/control.v' to AST representation.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/imm_gen.v
+Parsing Verilog input from `rtl/imm_gen.v' to AST representation.
+Generating RTLIL representation for module `\imm_gen'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/regfile.v
+Parsing Verilog input from `rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing Verilog input from `rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/branch_unit.v
+Parsing Verilog input from `rtl/branch_unit.v' to AST representation.
+Generating RTLIL representation for module `\branch_unit'.
+Successfully finished Verilog frontend.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \cpu_core
+Used module:     \branch_unit
+Used module:     \alu
+Used module:     \regfile
+Used module:     \imm_gen
+Used module:     \control
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \cpu_core
+Used module:     \branch_unit
+Used module:     \alu
+Used module:     \regfile
+Used module:     \imm_gen
+Used module:     \control
+Removed 0 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/branch_unit.v:7$58 in module branch_unit.
+Marked 1 switch rules as full_case in process $proc$rtl/alu.v:9$46 in module alu.
+Marked 1 switch rules as full_case in process $proc$rtl/regfile.v:11$31 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/imm_gen.v:6$29 in module imm_gen.
+Marked 1 switch rules as full_case in process $proc$rtl/control.v:14$26 in module control.
+Marked 1 switch rules as full_case in process $proc$rtl/cpu_core.v:56$24 in module cpu_core.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 17 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\branch_unit.$proc$rtl/branch_unit.v:7$58'.
+     1/1: $1\taken[0:0]
+Creating decoders for process `\alu.$proc$rtl/alu.v:9$46'.
+     1/1: $1\y[31:0]
+Creating decoders for process `\regfile.$proc$rtl/regfile.v:11$31'.
+     1/3: $1$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$39
+     2/3: $1$memwr$\regs$rtl/regfile.v:13$30_DATA[31:0]$38
+     3/3: $1$memwr$\regs$rtl/regfile.v:13$30_ADDR[4:0]$37
+Creating decoders for process `\imm_gen.$proc$rtl/imm_gen.v:6$29'.
+     1/1: $1\imm[31:0]
+Creating decoders for process `\control.$proc$rtl/control.v:14$26'.
+     1/11: $1\alu_op[3:0]
+     2/11: $1\reg_write[0:0]
+     3/11: $1\wb_sel[1:0]
+     4/11: $1\alu_a_sel[1:0]
+     5/11: $1\alu_b_imm[0:0]
+     6/11: $1\illegal[0:0]
+     7/11: $1\jalr[0:0]
+     8/11: $1\jal[0:0]
+     9/11: $1\branch[0:0]
+    10/11: $1\mem_write[0:0]
+    11/11: $1\mem_read[0:0]
+Creating decoders for process `\cpu_core.$proc$rtl/cpu_core.v:56$24'.
+     1/1: $0\pc[31:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\branch_unit.\taken' from process `\branch_unit.$proc$rtl/branch_unit.v:7$58'.
+No latch inferred for signal `\alu.\y' from process `\alu.$proc$rtl/alu.v:9$46'.
+No latch inferred for signal `\imm_gen.\imm' from process `\imm_gen.$proc$rtl/imm_gen.v:6$29'.
+No latch inferred for signal `\control.\reg_write' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\mem_read' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\mem_write' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\branch' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\jal' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\jalr' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\illegal' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\alu_b_imm' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\alu_a_sel' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\wb_sel' from process `\control.$proc$rtl/control.v:14$26'.
+No latch inferred for signal `\control.\alu_op' from process `\control.$proc$rtl/control.v:14$26'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\regfile.$memwr$\regs$rtl/regfile.v:13$30_ADDR' using process `\regfile.$proc$rtl/regfile.v:11$31'.
+  created $dff cell `$procdff$191' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$rtl/regfile.v:13$30_DATA' using process `\regfile.$proc$rtl/regfile.v:11$31'.
+  created $dff cell `$procdff$192' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$rtl/regfile.v:13$30_EN' using process `\regfile.$proc$rtl/regfile.v:11$31'.
+  created $dff cell `$procdff$193' with positive edge clock.
+Creating register for signal `\cpu_core.\pc' using process `\cpu_core.$proc$rtl/cpu_core.v:56$24'.
+  created $dff cell `$procdff$194' with positive edge clock.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\branch_unit.$proc$rtl/branch_unit.v:7$58'.
+Removing empty process `branch_unit.$proc$rtl/branch_unit.v:7$58'.
+Found and cleaned up 1 empty switch in `\alu.$proc$rtl/alu.v:9$46'.
+Removing empty process `alu.$proc$rtl/alu.v:9$46'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$rtl/regfile.v:11$31'.
+Removing empty process `regfile.$proc$rtl/regfile.v:11$31'.
+Found and cleaned up 1 empty switch in `\imm_gen.$proc$rtl/imm_gen.v:6$29'.
+Removing empty process `imm_gen.$proc$rtl/imm_gen.v:6$29'.
+Found and cleaned up 1 empty switch in `\control.$proc$rtl/control.v:14$26'.
+Removing empty process `control.$proc$rtl/control.v:14$26'.
+Found and cleaned up 2 empty switches in `\cpu_core.$proc$rtl/cpu_core.v:56$24'.
+Removing empty process `cpu_core.$proc$rtl/cpu_core.v:56$24'.
+Cleaned up 7 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module branch_unit.
+<suppressed ~1 debug messages>
+Optimizing module alu.
+<suppressed ~2 debug messages>
+Optimizing module regfile.
+<suppressed ~3 debug messages>
+Optimizing module imm_gen.
+Optimizing module control.
+Optimizing module cpu_core.
+<suppressed ~1 debug messages>
+
+7.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module branch_unit.
+Deleting now unused module alu.
+Deleting now unused module regfile.
+Deleting now unused module imm_gen.
+Deleting now unused module control.
+<suppressed ~5 debug messages>
+
+7.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 7 unused cells and 75 unused wires.
+<suppressed ~11 debug messages>
+
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module cpu_core...
+Found and reported 0 problems.
+
+7.7. Executing OPT pass (performing simple optimizations).
+
+7.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+7.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+    New ctrl vector for $pmux cell $flatten\u_ctl.$procmux$113: $auto$opt_reduce.cc:134:opt_pmux$197
+    New ctrl vector for $pmux cell $flatten\u_ctl.$procmux$124: { $flatten\u_ctl.$procmux$118_CMP $auto$opt_reduce.cc:134:opt_pmux$199 }
+    New ctrl vector for $pmux cell $flatten\u_ctl.$procmux$133: $auto$opt_reduce.cc:134:opt_pmux$201
+    New ctrl vector for $pmux cell $flatten\u_ctl.$procmux$141: $auto$opt_reduce.cc:134:opt_pmux$203
+    Consolidated identical input bits for $mux cell $flatten\u_rf.$procmux$86:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0]
+      New connections: $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [31:1] = { $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] $flatten\u_rf.$0$memwr$\regs$rtl/regfile.v:13$30_EN[31:0]$34 [0] }
+  Optimizing cells in module \cpu_core.
+Performed a total of 5 changes.
+
+7.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+7.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.7.16. Finished OPT passes. (There is nothing left to do.)
+
+7.8. Executing FSM pass (extract and optimize FSM).
+
+7.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.9. Executing OPT pass (performing simple optimizations).
+
+7.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$194 ($dff) from module cpu_core (D = $procmux$186_Y, Q = \pc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$204 ($sdff) from module cpu_core (D = \next_pc, Q = \pc).
+
+7.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+7.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.9.16. Finished OPT passes. (There is nothing left to do.)
+
+7.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 25 bits (of 32) from port B of cell cpu_core.$eq$rtl/cpu_core.v:20$1 ($eq).
+Removed top 29 bits (of 32) from port B of cell cpu_core.$add$rtl/cpu_core.v:31$5 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:32$6 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu_core.$eq$rtl/cpu_core.v:39$12 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$137_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$118_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$115_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$114_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$111_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu_core.$flatten\u_ctl.$procmux$110_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$82_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$81_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$80_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$79_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$78_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$76_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu_core.$flatten\u_alu.$procmux$75_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu_core.$flatten\u_br.$procmux$71_CMP0 ($eq).
+
+7.11. Executing PEEPOPT pass (run peephole optimizers).
+
+7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cpu_core:
+  creating $macc model for $add$rtl/cpu_core.v:31$5 ($add).
+  creating $macc model for $add$rtl/cpu_core.v:54$21 ($add).
+  creating $macc model for $flatten\u_alu.$add$rtl/alu.v:11$47 ($add).
+  creating $macc model for $flatten\u_alu.$sub$rtl/alu.v:12$48 ($sub).
+  creating $alu model for $macc $flatten\u_alu.$sub$rtl/alu.v:12$48.
+  creating $alu model for $macc $flatten\u_alu.$add$rtl/alu.v:11$47.
+  creating $alu model for $macc $add$rtl/cpu_core.v:54$21.
+  creating $alu model for $macc $add$rtl/cpu_core.v:31$5.
+  creating $alu model for $flatten\u_alu.$lt$rtl/alu.v:14$50 ($lt): new $alu
+  creating $alu model for $flatten\u_alu.$lt$rtl/alu.v:15$51 ($lt): merged with $flatten\u_alu.$sub$rtl/alu.v:12$48.
+  creating $alu model for $flatten\u_br.$ge$rtl/branch_unit.v:12$62 ($ge): new $alu
+  creating $alu model for $flatten\u_br.$ge$rtl/branch_unit.v:14$64 ($ge): new $alu
+  creating $alu model for $flatten\u_br.$lt$rtl/branch_unit.v:11$61 ($lt): merged with $flatten\u_br.$ge$rtl/branch_unit.v:12$62.
+  creating $alu model for $flatten\u_br.$lt$rtl/branch_unit.v:13$63 ($lt): merged with $flatten\u_br.$ge$rtl/branch_unit.v:14$64.
+  creating $alu model for $flatten\u_br.$eq$rtl/branch_unit.v:9$59 ($eq): merged with $flatten\u_br.$ge$rtl/branch_unit.v:14$64.
+  creating $alu model for $flatten\u_br.$ne$rtl/branch_unit.v:10$60 ($ne): merged with $flatten\u_br.$ge$rtl/branch_unit.v:14$64.
+  creating $alu cell for $flatten\u_br.$ge$rtl/branch_unit.v:14$64, $flatten\u_br.$lt$rtl/branch_unit.v:13$63, $flatten\u_br.$eq$rtl/branch_unit.v:9$59, $flatten\u_br.$ne$rtl/branch_unit.v:10$60: $auto$alumacc.cc:485:replace_alu$209
+  creating $alu cell for $flatten\u_br.$ge$rtl/branch_unit.v:12$62, $flatten\u_br.$lt$rtl/branch_unit.v:11$61: $auto$alumacc.cc:485:replace_alu$224
+  creating $alu cell for $add$rtl/cpu_core.v:31$5: $auto$alumacc.cc:485:replace_alu$239
+  creating $alu cell for $add$rtl/cpu_core.v:54$21: $auto$alumacc.cc:485:replace_alu$242
+  creating $alu cell for $flatten\u_alu.$lt$rtl/alu.v:14$50: $auto$alumacc.cc:485:replace_alu$245
+  creating $alu cell for $flatten\u_alu.$add$rtl/alu.v:11$47: $auto$alumacc.cc:485:replace_alu$252
+  creating $alu cell for $flatten\u_alu.$sub$rtl/alu.v:12$48, $flatten\u_alu.$lt$rtl/alu.v:15$51: $auto$alumacc.cc:485:replace_alu$255
+  created 7 $alu and 0 $macc cells.
+
+7.14. Executing SHARE pass (SAT-based resource sharing).
+Found 5 cells in module cpu_core that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_rf.$memrd$\regs$rtl/regfile.v:16$44 ($memrd):
+    Found 1 activation_patterns using ctrl signal $flatten\u_rf.$eq$rtl/regfile.v:16$43_Y.
+    Found 1 candidates: $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41
+    Analyzing resource sharing with $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41 ($memrd):
+      Found 16 activation_patterns using ctrl signal { $flatten\u_br.$procmux$67_CMP $flatten\u_br.$procmux$72_CMP $flatten\u_br.$procmux$71_CMP $flatten\u_br.$procmux$70_CMP $flatten\u_br.$procmux$69_CMP $flatten\u_br.$procmux$68_CMP $flatten\u_alu.$procmux$75_CMP $flatten\u_alu.$procmux$84_CMP $flatten\u_alu.$procmux$83_CMP $flatten\u_alu.$procmux$82_CMP $flatten\u_alu.$procmux$81_CMP $flatten\u_alu.$procmux$80_CMP $flatten\u_alu.$procmux$79_CMP $flatten\u_alu.$procmux$78_CMP $flatten\u_alu.$procmux$77_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y $flatten\u_alu.$procmux$76_CMP \jalr }.
+      Forbidden control signals for this pair of cells: $or$rtl/cpu_core.v:54$20_Y
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:16$44: $flatten\u_rf.$eq$rtl/regfile.v:16$43_Y = 1'0
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$67_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$68_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$71_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$72_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$69_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_br.$procmux$70_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y \jalr } = 3'100
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$79_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$77_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$78_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$82_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y $flatten\u_alu.$procmux$76_CMP } = 4'0001
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$83_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$80_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$75_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$84_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Activation pattern for cell $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41: { $flatten\u_alu.$procmux$81_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y } = 4'1000
+      Size of SAT problem: 0 cells, 331 variables, 959 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $flatten\u_br.$procmux$67_CMP $flatten\u_br.$procmux$72_CMP $flatten\u_br.$procmux$71_CMP $flatten\u_br.$procmux$70_CMP $flatten\u_br.$procmux$69_CMP $flatten\u_br.$procmux$68_CMP $flatten\u_alu.$procmux$75_CMP $flatten\u_alu.$procmux$84_CMP $flatten\u_alu.$procmux$83_CMP $flatten\u_alu.$procmux$82_CMP $flatten\u_alu.$procmux$81_CMP $flatten\u_alu.$procmux$80_CMP $flatten\u_alu.$procmux$79_CMP $flatten\u_alu.$procmux$78_CMP $flatten\u_alu.$procmux$77_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $flatten\u_rf.$eq$rtl/regfile.v:16$43_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y $flatten\u_alu.$procmux$76_CMP \jalr } = 21'100000010000000000100
+  Analyzing resource sharing options for $flatten\u_rf.$memrd$\regs$rtl/regfile.v:15$41 ($memrd):
+    Found 16 activation_patterns using ctrl signal { $flatten\u_br.$procmux$67_CMP $flatten\u_br.$procmux$72_CMP $flatten\u_br.$procmux$71_CMP $flatten\u_br.$procmux$70_CMP $flatten\u_br.$procmux$69_CMP $flatten\u_br.$procmux$68_CMP $flatten\u_alu.$procmux$75_CMP $flatten\u_alu.$procmux$84_CMP $flatten\u_alu.$procmux$83_CMP $flatten\u_alu.$procmux$82_CMP $flatten\u_alu.$procmux$81_CMP $flatten\u_alu.$procmux$80_CMP $flatten\u_alu.$procmux$79_CMP $flatten\u_alu.$procmux$78_CMP $flatten\u_alu.$procmux$77_CMP $flatten\u_rf.$eq$rtl/regfile.v:15$40_Y $eq$rtl/cpu_core.v:40$13_Y $eq$rtl/cpu_core.v:39$12_Y $flatten\u_alu.$procmux$76_CMP \jalr }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_alu.$sshr$rtl/alu.v:18$54 ($sshr):
+    Found 1 activation_patterns using ctrl signal $flatten\u_alu.$procmux$77_CMP.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_alu.$shr$rtl/alu.v:17$53 ($shr):
+    Found 1 activation_patterns using ctrl signal $flatten\u_alu.$procmux$78_CMP.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_alu.$shl$rtl/alu.v:13$49 ($shl):
+    Found 1 activation_patterns using ctrl signal $flatten\u_alu.$procmux$82_CMP.
+    No candidates found.
+
+7.15. Executing OPT pass (performing simple optimizations).
+
+7.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+7.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.15.16. Finished OPT passes. (There is nothing left to do.)
+
+7.16. Executing MEMORY pass.
+
+7.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing cpu_core.u_rf.regs write port 0.
+
+7.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_rf.regs'[0] in module `\cpu_core': no output FF found.
+Checking read port `\u_rf.regs'[1] in module `\cpu_core': no output FF found.
+Checking read port address `\u_rf.regs'[0] in module `\cpu_core': no address FF found.
+Checking read port address `\u_rf.regs'[1] in module `\cpu_core': no address FF found.
+
+7.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory cpu_core.u_rf.regs by address:
+
+7.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.18. Executing OPT pass (performing simple optimizations).
+
+7.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~11 debug messages>
+
+7.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$205 ($sdffe) from module cpu_core (D = \next_pc [1:0], Q = \pc [1:0]).
+
+7.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+7.18.5. Rerunning OPT passes. (Removed registers in this run.)
+
+7.18.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~1 debug messages>
+
+7.18.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.18.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.18.10. Finished fast OPT passes.
+
+7.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_rf.regs in module \cpu_core:
+  created 31 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 62 $mux cells.
+  write interface: 31 write mux blocks.
+
+7.20. Executing OPT pass (performing simple optimizations).
+
+7.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~49 debug messages>
+
+7.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+7.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.20.6. Executing OPT_SHARE pass.
+
+7.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 0 unused cells and 100 unused wires.
+<suppressed ~1 debug messages>
+
+7.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~2 debug messages>
+
+7.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+7.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.20.14. Executing OPT_SHARE pass.
+
+7.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\u_rf.regs[9]$288 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[9]).
+Adding EN signal on $memory\u_rf.regs[8]$286 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[8]).
+Adding EN signal on $memory\u_rf.regs[7]$284 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[7]).
+Adding EN signal on $memory\u_rf.regs[6]$282 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[6]).
+Adding EN signal on $memory\u_rf.regs[5]$280 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[5]).
+Adding EN signal on $memory\u_rf.regs[4]$278 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[4]).
+Adding EN signal on $memory\u_rf.regs[3]$276 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[3]).
+Adding EN signal on $memory\u_rf.regs[31]$332 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[31]).
+Adding EN signal on $memory\u_rf.regs[30]$330 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[30]).
+Adding EN signal on $memory\u_rf.regs[2]$274 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[2]).
+Adding EN signal on $memory\u_rf.regs[29]$328 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[29]).
+Adding EN signal on $memory\u_rf.regs[28]$326 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[28]).
+Adding EN signal on $memory\u_rf.regs[27]$324 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[27]).
+Adding EN signal on $memory\u_rf.regs[26]$322 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[26]).
+Adding EN signal on $memory\u_rf.regs[25]$320 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[25]).
+Adding EN signal on $memory\u_rf.regs[24]$318 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[24]).
+Adding EN signal on $memory\u_rf.regs[23]$316 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[23]).
+Adding EN signal on $memory\u_rf.regs[22]$314 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[22]).
+Adding EN signal on $memory\u_rf.regs[21]$312 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[21]).
+Adding EN signal on $memory\u_rf.regs[20]$310 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[20]).
+Adding EN signal on $memory\u_rf.regs[1]$272 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[1]).
+Adding EN signal on $memory\u_rf.regs[19]$308 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[19]).
+Adding EN signal on $memory\u_rf.regs[18]$306 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[18]).
+Adding EN signal on $memory\u_rf.regs[17]$304 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[17]).
+Adding EN signal on $memory\u_rf.regs[16]$302 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[16]).
+Adding EN signal on $memory\u_rf.regs[15]$300 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[15]).
+Adding EN signal on $memory\u_rf.regs[14]$298 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[14]).
+Adding EN signal on $memory\u_rf.regs[13]$296 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[13]).
+Adding EN signal on $memory\u_rf.regs[12]$294 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[12]).
+Adding EN signal on $memory\u_rf.regs[11]$292 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[11]).
+Adding EN signal on $memory\u_rf.regs[10]$290 ($dff) from module cpu_core (D = \u_rf.wd, Q = \u_rf.regs[10]).
+
+7.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 31 unused cells and 33 unused wires.
+<suppressed ~32 debug messages>
+
+7.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+7.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu_core.
+Performed a total of 0 changes.
+
+7.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+Removed a total of 0 cells.
+
+7.20.22. Executing OPT_SHARE pass.
+
+7.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+
+7.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+
+7.20.26. Finished OPT passes. (There is nothing left to do.)
+
+7.21. Executing TECHMAP pass (map to technology primitives).
+
+7.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$59b03ae2620a41577de8da5f5c97b2919e82362b\_90_pmux for cells of type $pmux.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$bf2533632d512eac76dd186c0da49367e29b8e98\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$e765c459d3029c22a22a27989e94858fd9ebfa9c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshr.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$feecc7a0dbd012970970f2858f15e786e251f677\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$335cfd09f1afa8139c4aafcbbe5f361887b79c5e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$104d3d1e82b09b030a785dad8a5e608a6d4401f7\_90_pmux for cells of type $pmux.
+Using template $paramod$eaeb96106163dbf82031649d189817109fe07c69\_90_pmux for cells of type $pmux.
+Using template $paramod$44a13d10af618e7fbe7b9aad2f6151ffcee1e2fa\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3100 debug messages>
+
+7.22. Executing OPT pass (performing simple optimizations).
+
+7.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~922 debug messages>
+
+7.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+<suppressed ~2988 debug messages>
+Removed a total of 996 cells.
+
+7.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 173 unused cells and 1038 unused wires.
+<suppressed ~174 debug messages>
+
+7.22.5. Finished fast OPT passes.
+
+7.23. Executing ABC pass (technology mapping using ABC).
+
+7.23.1. Extracting gate netlist of module `\cpu_core' to `<abc-temp-dir>/input.blif'..
+Extracted 4631 gates and 5722 wires to a netlist network with 1089 inputs and 163 outputs.
+
+7.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:       47
+ABC RESULTS:               XOR cells:      174
+ABC RESULTS:               MUX cells:     2421
+ABC RESULTS:               NOR cells:      129
+ABC RESULTS:               NOT cells:      104
+ABC RESULTS:             ORNOT cells:      171
+ABC RESULTS:              NAND cells:       53
+ABC RESULTS:                OR cells:      495
+ABC RESULTS:            ANDNOT cells:      935
+ABC RESULTS:               AND cells:       55
+ABC RESULTS:        internal signals:     4470
+ABC RESULTS:           input signals:     1089
+ABC RESULTS:          output signals:      163
+Removing temp directory.
+
+7.24. Executing OPT pass (performing simple optimizations).
+
+7.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu_core.
+<suppressed ~990 debug messages>
+
+7.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu_core..
+Removed 3 unused cells and 2084 unused wires.
+<suppressed ~8 debug messages>
+
+7.24.5. Finished fast OPT passes.
+
+7.25. Executing HIERARCHY pass (managing design hierarchy).
+
+7.25.1. Analyzing design hierarchy..
+Top module:  \cpu_core
+
+7.25.2. Analyzing design hierarchy..
+Top module:  \cpu_core
+Removed 0 unused modules.
+
+7.26. Printing statistics.
+
+=== cpu_core ===
+
+   Number of wires:               4539
+   Number of wire bits:           6304
+   Number of public wires:          90
+   Number of public wire bits:    1855
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5604
+     $_ANDNOT_                     935
+     $_AND_                         55
+     $_DFFE_PP_                    992
+     $_MUX_                       2421
+     $_NAND_                        53
+     $_NOR_                        129
+     $_NOT_                        101
+     $_ORNOT_                      171
+     $_OR_                         495
+     $_SDFFE_PP0P_                  32
+     $_XNOR_                        46
+     $_XOR_                        174
+
+7.27. Executing CHECK pass (checking for obvious problems).
+Checking module cpu_core...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module cpu_core...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== cpu_core ===
+
+   Number of wires:               4539
+   Number of wire bits:           6304
+   Number of public wires:          90
+   Number of public wire bits:    1855
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5604
+     $_ANDNOT_                     935
+     $_AND_                         55
+     $_DFFE_PP_                    992
+     $_MUX_                       2421
+     $_NAND_                        53
+     $_NOR_                        129
+     $_NOT_                        101
+     $_ORNOT_                      171
+     $_OR_                         495
+     $_SDFFE_PP0P_                  32
+     $_XNOR_                        46
+     $_XOR_                        174
+
+End of script. Logfile hash: 29826ae1a3, CPU: user 2.07s system 0.07s, MEM: 39.37 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 19% 19x opt_merge (0 sec), 19% 29x opt_expr (0 sec), ...
